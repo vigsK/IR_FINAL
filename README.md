@@ -1,5 +1,28 @@
 <!-- Updated on 2025-11-22 – Authors: Kondra Vignesh, Jasmehar Singh, Malireddy Mahendra -->
 # Information-Retrieval-Project
+
+## Hybrid search app
+
+This repo holds the hybrid retrieval app: BM25 and dense (FAISS + `all-MiniLM-L6-v2`) candidates are merged, then reranked with the `ms-marco-MiniLM-L-6-v2` cross-encoder. The "LLM answer" shown with the results is a simulated template, not a model call.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+streamlit run streamlit_app.py   # Streamlit UI
+python scripts/run_app.py        # Flask UI
+python scripts/run_hybrid.py     # command line
+```
+
+Run these from the repo root. Two inputs are **not included** in this repo:
+
+- `data/documents/*.txt`: the corpus. The FAISS index is built from it on first run and saved in `data/indexes/`.
+- `Task1/BM25.py`: the BM25 model. Without it the app prints a warning and uses dense retrieval only.
+
+## Original coursework notes
+
+The rest of this README covers the earlier Task 1-3 code (Python 2.7 and Lucene), which is also not included here.
+
 ---
 Overview:
 ---------

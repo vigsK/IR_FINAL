@@ -1,4 +1,11 @@
+faiss-cpu
 flask
+matplotlib
+numpy
 pandas
 plotly
 scikit-learn
+sentence-transformers
+streamlit
+torch
+wordcloud
