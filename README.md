@@ -1,9 +1,34 @@
-<!-- Updated on 2025-11-22 – Authors: Kondra Vignesh, Jasmehar Singh, Malireddy Mahendra -->
-# Information-Retrieval-Project
+<h1 align="center">
+  <img src=".github/banner.svg" alt="Hybrid Search Engine: BM25 + FAISS + cross-encoder reranking" width="100%">
+</h1>
 
-## Hybrid search app
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FAISS-0467DF?style=for-the-badge&logo=meta&logoColor=white" alt="FAISS">
+  <img src="https://img.shields.io/badge/Hugging%20Face-8A5A00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face">
+  <img src="https://img.shields.io/badge/PyTorch-C4341C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/Streamlit-C62828?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Flask-334155?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+</p>
 
-This repo holds the hybrid retrieval app: BM25 and dense (FAISS + `all-MiniLM-L6-v2`) candidates are merged, then reranked with the `ms-marco-MiniLM-L-6-v2` cross-encoder. The "LLM answer" shown with the results is a simulated template, not a model call.
+## 🔎 Hybrid search app
+
+```mermaid
+flowchart LR
+    Q["Query"]:::a --> B["BM25"]:::d --> U["Merge<br/>candidates"]:::b
+    Q --> F["FAISS<br/>MiniLM embeddings"]:::d --> U
+    U --> R["Cross-encoder<br/>rerank"]:::e --> T["Top 10"]:::c
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef b fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef d fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef e fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+```
+
+This repo holds the hybrid retrieval app: BM25 and dense (FAISS + `all-MiniLM-L6-v2`) candidates are merged, then reranked with the `ms-marco-MiniLM-L-6-v2` cross-encoder. 
+
+> [!NOTE]
+> The "LLM answer" shown with the results is a simulated template, not a model call.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -19,7 +44,10 @@ Run these from the repo root. Two inputs are **not included** in this repo:
 - `data/documents/*.txt`: the corpus. The FAISS index is built from it on first run and saved in `data/indexes/`.
 - `Task1/BM25.py`: the BM25 model. Without it the app prints a warning and uses dense retrieval only.
 
-## Original coursework notes
+## 📝 Original coursework notes
+
+<details>
+<summary><b>Show the Task 1-3 notes</b></summary>
 
 The rest of this README covers the earlier Task 1-3 code (Python 2.7 and Lucene), which is also not included here.
 
@@ -204,3 +232,5 @@ To run the extra credit part of our source code:
 	9. Then, you'll see an ordered list of documents for the query you entered, the format of one result will look something like this:
 		"Query" Q0 docId rank score BM25 "Name of retriever system used"
  ```
+
+</details>
