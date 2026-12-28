@@ -102,6 +102,7 @@ class HybridSearcher:
             self.index.add(final_embeddings)
             
             # Save
+            os.makedirs(os.path.dirname(self.index_path), exist_ok=True)
             faiss.write_index(self.index, self.index_path)
             import json
             with open(self.doc_ids_path, 'w') as f:
@@ -136,7 +137,7 @@ class HybridSearcher:
         
         dense_results = {}
         for idx, score in zip(I[0], D[0]):
-            if idx < len(self.doc_ids):
+            if 0 <= idx < len(self.doc_ids):  # FAISS pads missing hits with -1
                 doc_id = self.doc_ids[idx]
                 dense_results[doc_id] = float(score)
         
@@ -216,6 +217,9 @@ class HybridSearcher:
         In a real scenario, we would send the query and the text of top_docs to GPT-4/Gemini.
         Here we will generate a synthetic response citing the docs.
         """
+        if not top_docs:
+            return f"No documents matched '{query}'."
+
         print("\nGenerating Answer using LLM (Simulated)...")
         
         context = ""
@@ -231,7 +235,8 @@ class HybridSearcher:
         response = f"Based on the retrieved documents, here is the answer to '{query}':\n\n"
         response += "The search results discuss various aspects related to your query. "
         response += f"For instance, document {top_docs[0][0]} mentions key details relevant to the topic. "
-        response += f"Another source, {top_docs[1][0]}, provides further context. "
+        if len(top_docs) > 1:
+            response += f"Another source, {top_docs[1][0]}, provides further context. "
         response += "Overall, the hybrid retrieval system successfully identified these passages as the most pertinent.\n\n"
         response += "### Retrieved Context Snippets:\n"
         response += context

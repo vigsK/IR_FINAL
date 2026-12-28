@@ -3,7 +3,7 @@ import sys
 import os
 
 # Add app to path
-sys.path.append(os.path.join(os.path.dirname(__file__), 'app'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app'))
 
 from hybrid_search import HybridSearcher
 
